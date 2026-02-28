@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Click & Earn - Fixed</title>
+
+  <!-- Monetag Ads Script - defer করে লোড করা হয়েছে যাতে এরর না আসে -->
+  <script defer src='//libtl.com/sdk.js' data-zone='10666766' data-sdk='show_10666766'></script>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #1a0033, #0f001f);
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #00ffff;
+      text-shadow: 0 0 15px #00ffff;
+    }
+    p {
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+      max-width: 90%;
+    }
+    #clickBtn {
+      width: 280px;
+      height: 280px;
+      background: linear-gradient(135deg, #ff6bff, #7c3aed);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 40px rgba(255, 107, 255, 0.7);
+      transition: all 0.2s;
+      user-select: none;
+      margin: 20px 0;
+    }
+    #clickBtn:active {
+      transform: scale(0.92);
+      box-shadow: 0 0 60px rgba(255, 107, 255, 1);
+    }
+    #counter {
+      font-size: 3.5rem;
+      margin: 2rem 0;
+      color: #00ffff;
+    }
+    #progress {
+      width: 300px;
+      height: 20px;
+      background: #333;
+      border-radius: 10px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    #progressBar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #00ff88, #00ffff);
+      transition: width 0.4s;
+    }
+    #done {
+      font-size: 3rem;
+      color: #00ff88;
+      display: none;
+      text-shadow: 0 0 20px #00ff88;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Click 10 Times</h1>
+  <p>Tap 10 times to unlock reward! Each click shows an ad.</p>
+
+  <div id="clickBtn">CLICK</div>
+
+  <div id="counter">0 / 10</div>
+  <div id="progress">
+    <div id="progressBar"></div>
+  </div>
+  <div id="done">10 Done ✓ Reward Unlocked!</div>
+
+  <script>
+    // পেজ পুরো লোড হওয়ার পর সব চেক করা
+    window.addEventListener('load', function () {
+      const clickBtn = document.getElementById('clickBtn');
+      const counter = document.getElementById('counter');
+      const progressBar = document.getElementById('progressBar');
+      const done = document.getElementById('done');
+
+      if (!clickBtn || !counter || !progressBar || !done) {
+        alert("কোনো এলিমেন্ট পাওয়া যায়নি! HTML ID চেক করো।");
+        console.error("Missing elements:", { clickBtn, counter, progressBar, done });
+        return;
+      }
+
+      let count = 0;
+      const maxClicks = 10;
+
+      clickBtn.addEventListener('click', function () {
+        count++;
+        counter.textContent = `${count} / ${maxClicks}`;
+        progressBar.style.width = `${(count / maxClicks) * 100}%`;
+
+        // Monetag অ্যাড দেখার জন্য (script থাকলে স্বয়ংক্রিয়ভাবে দেখাবে)
+
+        if (count >= maxClicks) {
+          clickBtn.style.display = 'none';
+          counter.style.display = 'none';
+          progressBar.parentElement.style.display = 'none';
+          done.style.display = 'block';
+        }
+      });
+
+      console.log("Page loaded successfully. Click button to test.");
+    });
+  </script>
+</body>
+</html>
